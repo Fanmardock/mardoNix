@@ -11,6 +11,7 @@
       hostConfiguration
       desktop
       zsh
+      bottles
     ];
   };
 }
