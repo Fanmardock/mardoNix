@@ -12,6 +12,7 @@
       desktop
       zsh
       bottles
+      libvirt
     ];
   };
 }
