@@ -13,6 +13,7 @@
       zsh
       bottles
       libvirt
+      drift
     ];
   };
 }

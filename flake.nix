@@ -38,6 +38,12 @@
 
     # Nix Wrapper Modules
     wrappers.url = "github:nix-community/nix-wrapper-modules";
+
+    # Drift - YouTube Music TUI
+    drift = {
+      url = "github:socatlolmeow/drift";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   # Default import-tree output
