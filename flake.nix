@@ -39,6 +39,12 @@
     # Nix Wrapper Modules
     wrappers.url = "github:nix-community/nix-wrapper-modules";
 
+    # Secrets management
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Drift - YouTube Music TUI
     drift = {
       url = "github:socatlolmeow/drift";

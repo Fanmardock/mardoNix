@@ -3,3 +3,16 @@ _build_*
 output
 _build-*/**
 mardockOS/
+
+# Secrets / sops
+*.agekey
+*.key.txt
+**/secrets.dec.yaml
+**/*.decrypted.yaml
+**/.decrypted~*
+.env.secrets
+.env.local
+.envrc.local
+
+# SOPS secrets file (encrypt before committing, or keep local)
+modules/features/sops/secrets.yaml

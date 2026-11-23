@@ -19,6 +19,7 @@
   # Define flake part nixosModule "core"
   flake.nixosModules.core = moduleWithSystem ({pkgs, unfreePkgs, ...}: let
     modules = with self.nixosModules; [
+      sops
       user
       bootloader
       imports
