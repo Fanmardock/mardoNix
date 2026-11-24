@@ -1,5 +1,4 @@
 # Configure age recipients for sops-nix secrets.
-# Replace AGE_PUBLIC_KEY with your real age public key.
 creation_rules:
   - path_regex: modules/features/sops/secrets\.yaml$
-    age: AGE_PUBLIC_KEY
+    age: age1pqqx66n42cf86dc4gt4vmdalfd83yl4cwmp0a2rt90ttdn0f4pxqpgva3v

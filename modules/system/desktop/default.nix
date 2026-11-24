@@ -18,13 +18,25 @@
   in {
     imports = modules;
 
-    virtualisation.vmVariant.virtualisation = {
-      graphics = true;
-      qemu.options = [
-        "-vga none"
-        "-device virtio-vga-gl"
-        "-display gtk,gl=on"
-      ];
+    virtualisation.vmVariant = {
+      virtualisation = {
+        graphics = true;
+        qemu.options = [
+          "-vga none"
+          "-device virtio-vga-gl"
+          "-display gtk,gl=on"
+        ];
+        # Mount host age key into VM for sops-nix bootstrapping.
+        # Create this file on the host before running build-vm:
+        #   mkdir -p /tmp/sops-age && cp /path/to/keys.txt /tmp/sops-age/keys.txt
+        sharedDirectories.sops-age-keys = {
+          source = "/tmp/sops-age";
+          target = "/mnt/sops-age-keys";
+        };
+      };
+
+      # Use the host-mounted key in VM builds.
+      sops.age.keyFile = pkgs.lib.mkForce "/mnt/sops-age-keys/keys.txt";
     };
 
     # Add those packages to every desktop
