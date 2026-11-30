@@ -1,6 +1,13 @@
 {
   description = "some config";
 
+  nixConfig = {
+    extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+    extra-trusted-public-keys = [
+      "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
+    ];
+  };
+
   inputs = {
     # Latest stable nixpkgs
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
