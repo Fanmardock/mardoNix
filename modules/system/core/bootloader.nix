@@ -15,6 +15,7 @@
           #   boot.loader.efi.canTouchEfiVariables = true;
           device = lib.mkDefault "/dev/vda";
           efiSupport = lib.mkDefault false;
+          configurationLimit = 10;
         };
       };
 

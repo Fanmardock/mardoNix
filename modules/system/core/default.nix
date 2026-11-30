@@ -30,6 +30,13 @@
     # Allow local source builds when a binary cache miss/failure occurs.
     nix.settings.fallback = true;
 
+    # Keep old generations from filling /nix/store.
+    nix.gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 7d";
+    };
+
     i18n.defaultLocale = "en_US.UTF-8";
     i18n.supportedLocales = [
       "en_US.UTF-8/UTF-8"
