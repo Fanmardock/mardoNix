@@ -27,10 +27,13 @@
           "-display gtk,gl=on"
         ];
         # Mount host age key into VM for sops-nix bootstrapping.
-        # Create this file on the host before running build-vm:
-        #   mkdir -p /tmp/sops-age && cp /path/to/keys.txt /tmp/sops-age/keys.txt
+        # Use a persistent host path so the key is not lost on reboot/tmp cleanup.
+        # Create once on the host before running build-vm:
+        #   sudo mkdir -p /var/lib/sops-age-keys
+        #   sudo cp /path/to/keys.txt /var/lib/sops-age-keys/keys.txt
+        #   sudo chmod 600 /var/lib/sops-age-keys/keys.txt
         sharedDirectories.sops-age-keys = {
-          source = "/tmp/sops-age";
+          source = "/var/lib/sops-age-keys";
           target = "/mnt/sops-age-keys";
         };
       };

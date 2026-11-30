@@ -14,5 +14,4 @@ mardockOS/
 .env.local
 .envrc.local
 
-# SOPS secrets file (encrypt before committing, or keep local)
-modules/features/sops/secrets.yaml
+# Keep SOPS private key material local; encrypted secrets.yaml can be committed.
