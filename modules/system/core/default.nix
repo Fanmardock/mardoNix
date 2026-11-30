@@ -27,6 +27,15 @@
   in {
     imports = modules;
 
+    # Remote access: SSH and serial console for headless/VM use.
+    services.openssh = {
+      enable = true;
+      openFirewall = true;
+    };
+
+    boot.kernelParams = ["console=tty0" "console=ttyS0,115200"];
+    systemd.services."serial-getty@ttyS0".enable = true;
+
     # Allow local source builds when a binary cache miss/failure occurs.
     nix.settings.fallback = true;
 
